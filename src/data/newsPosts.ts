@@ -6,6 +6,40 @@
 import type { NewsId } from './newsData';
 
 const posts = {
+  "prometeon-amreya-tyre-plant-2026-12": [
+    "Daily News Egypt reported on 1 December 2026 that Prometeon Tyre Group Egypt plans to invest about $550 million in a new tyre factory in Amreya, Alexandria. The plans were presented to Deputy Prime Minister for Economic Affairs Hussein Eissa.",
+    "According to the report, the new plant would add about 1.5 million tyres a year for heavy trucks, construction equipment and agricultural tractors. Prometeon is wholly owned by China National Tire and Rubber Company.",
+  ],
+  "shallalat-foundations-2026-11": [
+    "Ahram Online reported on 24 November 2026 that a mission headed by Calliope Limneos-Papakosta has uncovered massive limestone foundations of a structure at the Shallalat Gardens in Alexandria. A tunnel extends northward beneath the building.",
+    "A committee reviewing the find said the architecture raises the possibility of a funerary function. Any link to the royal tomb of Ptolemy IV Philopator would apply only if that is confirmed, and the committee's chair called it a preliminary hypothesis. The article says excavation and research at the site are continuing.",
+  ],
+  "governor-metro-tram-timelines-2026-11": [
+    "Masrawy reported on 16 November 2026 that Alexandria's governor gave an update on two of the city's big transport projects. He said the metro is due to run around the middle of next year, and that redevelopment of the Raml tram should take two years.",
+    "The governor also announced a large beach-nourishment project under presidential directives, running from Montazah to Sidi Gaber and possibly on to Shatby, using sand dredged from the seabed. The aims are to protect streets from heavy trucks and restore sandy areas, and the hope is to finish before next summer.",
+    "For comparison, Ahram Online reported on 21 October that the transport minister gave April 2027 as the scheduled start of metro service.",
+  ],
+  "arab-academy-engineering-protocol-2026-11": [
+    "Masrawy reported on 10 November 2026 that Governor Ayman Attia and Dr Ismail Abdel Ghaffar, head of the Arab Academy for Science, Technology and Maritime Transport, signed a cooperation protocol.",
+    "Under it, the Academy provides consultancy and engineering services for development and service projects in the governorate. The report lists design work, review of bid documents and offers, technical project reports, periodic supervision of implementation, and soil, foundation and laboratory studies.",
+  ],
+  "dekheila-logistics-hub-mou-2026-10": [
+    "Ahram Online reported on 22 October 2026 that the Alexandria Port Authority, Hassan Allam Utilities and Al-Tarek Capital for Real Estate Asset Management signed a memorandum of understanding.",
+    "The memorandum is to study the establishment of a regional logistics and re-export hub measuring 273,008 square metres at Dekheila Port. It is a study stage, and the article indicates terms are to be drafted before work begins.",
+  ],
+  "alexandria-metro-april-2027-2026-10": [
+    "Ahram Online reported on 21 October 2026 that the Alexandria metro is scheduled to enter service in April 2027, according to Transport Minister Kamel El-Wazir, who spoke on Tuesday.",
+    "The article says work is nearing completion on the first phase of the metro. It does not name the line or route.",
+    "Other reporting gives different timing. Masrawy reported on 16 November that the governor expects the metro to run around the middle of next year.",
+  ],
+  "amreya-dry-port-2026-10": [
+    "Ahram Online reported on 14 October 2026 that Transport Minister Kamel Al-Wazir inaugurated the Al-Amriya dry port in Alexandria.",
+    "The article puts total investments at EGP 700 million (about $13 million) and the area at 146,000 square metres. It explains that dry ports allow shipping, storage and handling to take place away from port quays.",
+  ],
+  "antirhodos-pharos-ring-2026-10": [
+    "Masrawy reported on 5 October 2026 that a joint mission of the European Institute of Marine Archaeology and the Supreme Council of Antiquities' Underwater Antiquities Department found a bronze seal ring engraved with the ancient Pharos lighthouse of Alexandria.",
+    "The find came at the submerged royal island of Antirhodos in the Eastern Harbor. The report says it is the first time the lighthouse image has been found on a seal ring, and that the same season also yielded pottery and glass.",
+  ],
   "raml-tram-suspended-2026-04": [
     "Urban Transport Magazine reported on 10 April 2026 that all services on Alexandria's Raml tram were fully discontinued on 1 April 2026. The article says a partial suspension had already begun on 11 February 2026. The line is being rebuilt as a modern light-rail system, and the magazine gives the end of 2027 as the scheduled reopening.",
     "According to the article, the rebuilt route will cover about 13 km, with average speeds rising from around 11 km/h to about 21 km/h and stops roughly 500 m apart. It will use 30 high-capacity Hyundai Rotem vehicles, and more than half of the route will run on viaducts. The magazine notes that the tram opened in 1863, was electrified from 1902 and carried roughly 80,000 passengers a day on a network of about 32 km.",
