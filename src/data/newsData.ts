@@ -60,6 +60,99 @@ const defineNews = <const T extends readonly NewsItem[]>(list: T) => list;
 
 const items = defineNews([
   {
+    id: 'prometeon-amreya-tyre-plant-2026-12',
+    title: 'Tyre maker Prometeon plans a $550 million plant in Amreya',
+    summary:
+      'Prometeon Tyre Group Egypt presented plans for a new factory in Amreya, Alexandria, that would add about 1.5 million heavy-vehicle tyres a year.',
+    category: 'Economy & ports',
+    date: '2026-12-01',
+    outlet: 'Daily News Egypt',
+    url: 'https://dailynewsegypt.com/2026/12/01/prometeon-to-spend-550m-on-new-alexandria-tyre-plant/',
+    image: 'industry',
+  },
+  {
+    id: 'shallalat-foundations-2026-11',
+    title: 'Large limestone foundations found in the Shallalat Gardens',
+    summary:
+      'A mission working at the Shallalat Gardens site found the foundations of a large structure with a tunnel beneath it. A review committee floats a funerary use as a preliminary hypothesis, and excavation continues.',
+    category: 'Heritage & culture',
+    date: '2026-11-24',
+    outlet: 'Ahram Online',
+    url: 'https://english.ahram.org.eg/News/583264.aspx',
+    image: 'archaeology',
+  },
+  {
+    id: 'governor-metro-tram-timelines-2026-11',
+    title: 'Governor gives timelines for the metro and Raml tram rebuild',
+    summary:
+      'The governor said the metro should be running around the middle of next year and the Raml tram rebuild should take two years. He also described a beach-nourishment project from Montazah towards Sidi Gaber.',
+    category: 'Governorate',
+    date: '2026-11-16',
+    outlet: 'Masrawy',
+    url: 'https://www.masrawy.com/news/news_regions/details/2026/11/16/3079854',
+    lang: 'ar',
+    projectId: 'raml-tram',
+    image: 'raml-tram',
+  },
+  {
+    id: 'arab-academy-engineering-protocol-2026-11',
+    title: 'Governorate signs engineering-consultancy protocol with the Arab Academy',
+    summary:
+      'The governor and the head of the Arab Academy for Science, Technology and Maritime Transport signed a protocol under which the Academy gives engineering advice on governorate development projects.',
+    category: 'Governorate',
+    date: '2026-11-10',
+    outlet: 'Masrawy',
+    url: 'https://www.masrawy.com/news/news_regions/details/2026/11/10/3076687',
+    lang: 'ar',
+    image: 'city',
+  },
+  {
+    id: 'dekheila-logistics-hub-mou-2026-10',
+    title: 'Memorandum to study a logistics hub at Dekheila Port',
+    summary:
+      'The Alexandria Port Authority, Hassan Allam Utilities and Al-Tarek Capital signed a memorandum to study a 273,008 sq m logistics and re-export hub at Dekheila. It is a study stage; construction has not started.',
+    category: 'Economy & ports',
+    date: '2026-10-22',
+    outlet: 'Ahram Online',
+    url: 'https://english.ahram.org.eg/News/580602.aspx',
+    image: 'port',
+  },
+  {
+    id: 'alexandria-metro-april-2027-2026-10',
+    title: 'Transport minister says the Alexandria metro enters service in April 2027',
+    summary:
+      'The transport minister gave April 2027 as the scheduled start of service for the first phase of the Alexandria metro, which Ahram Online described as nearing completion.',
+    category: 'Transport',
+    date: '2026-10-21',
+    outlet: 'Ahram Online',
+    url: 'https://english.ahram.org.eg/News/580570.aspx',
+    projectId: 'abu-qir-metro',
+    image: 'rail',
+  },
+  {
+    id: 'amreya-dry-port-2026-10',
+    title: 'Al-Amriya dry port opens',
+    summary:
+      'The transport minister inaugurated the Al-Amriya dry port, a facility of about 146,000 sq m built with total investments of EGP 700 million.',
+    category: 'Transport',
+    date: '2026-10-14',
+    outlet: 'Ahram Online',
+    url: 'https://english.ahram.org.eg/News/578973.aspx',
+    image: 'port',
+  },
+  {
+    id: 'antirhodos-pharos-ring-2026-10',
+    title: 'Seal ring showing the Pharos found at sunken Antirhodos',
+    summary:
+      'A joint European and Egyptian underwater mission found a bronze seal ring engraved with the ancient lighthouse in the Eastern Harbor, reported as the first such ring. Pottery and glass were also recovered.',
+    category: 'Heritage & culture',
+    date: '2026-10-05',
+    outlet: 'Masrawy',
+    url: 'https://www.masrawy.com/news/news_regions/details/2026/10/5/3058611',
+    lang: 'ar',
+    image: 'archaeology',
+  },
+  {
     id: 'ba-rethinking-rebuilding-2026-10',
     title: 'Library to host "Rethinking Rebuilding" symposium, 11–13 October',
     summary:
