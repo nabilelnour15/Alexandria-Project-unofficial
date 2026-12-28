@@ -3,6 +3,8 @@ import Layout from './components/Layout';
 import {
   HomePage,
   VisitPage,
+  MapPage,
+  LandmarksPage,
   InvestPage,
   AboutPage,
   GovernorPage,
@@ -21,6 +23,8 @@ function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/visit" element={<VisitPage />} />
+          <Route path="/map" element={<MapPage />} />
+          <Route path="/landmarks" element={<LandmarksPage />} />
           <Route path="/live" element={<LivePage />} />
           <Route path="/news" element={<NewsPage />} />
           <Route path="/news/:id" element={<NewsPostPage />} />

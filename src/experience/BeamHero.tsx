@@ -143,7 +143,7 @@ export default function BeamHero() {
 
       <div className="relative z-20 alex-container pt-24 pb-28">
         <motion.h1 className="mb-6 text-white" style={{ maskImage: mask, WebkitMaskImage: mask }}>
-          <span className="mb-4 block text-6xl leading-[0.95] sm:text-7xl md:text-8xl lg:text-[7.5rem]">
+          <span className="mb-4 block text-[clamp(3rem,17vw,3.75rem)] leading-[0.95] sm:text-7xl md:text-8xl lg:text-[7.5rem]">
             Alexandria
           </span>
           <span lang="ar" dir="rtl" className="block w-fit text-4xl font-semibold md:text-5xl">

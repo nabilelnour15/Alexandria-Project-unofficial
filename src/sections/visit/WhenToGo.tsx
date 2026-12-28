@@ -35,7 +35,8 @@ export default function WhenToGo() {
           role="region"
           aria-label="Climate by month, scrolls sideways on small screens"
           tabIndex={0}
-          className="mt-12 overflow-x-auto"
+          // relative: contains the absolutely positioned sr-only labels, which otherwise widen the page on phones
+          className="relative mt-12 overflow-x-auto"
         >
           <table className="w-full min-w-[40rem] table-fixed border-collapse text-center tabular-nums">
             <caption className="mb-4 text-left text-sm text-ink-soft">

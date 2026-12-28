@@ -3,6 +3,8 @@ import { lazy } from 'react';
 const loaders = {
   '/': () => import('../pages/HomePage'),
   '/visit': () => import('../pages/VisitPage'),
+  '/map': () => import('../pages/MapPage'),
+  '/landmarks': () => import('../pages/LandmarksPage'),
   '/live': () => import('../pages/LivePage'),
   '/news': () => import('../pages/NewsPage'),
   '/news/:id': () => import('../pages/NewsPostPage'),
@@ -16,6 +18,8 @@ const loaders = {
 
 export const HomePage = lazy(loaders['/']);
 export const VisitPage = lazy(loaders['/visit']);
+export const MapPage = lazy(loaders['/map']);
+export const LandmarksPage = lazy(loaders['/landmarks']);
 export const LivePage = lazy(loaders['/live']);
 export const NewsPage = lazy(loaders['/news']);
 export const NewsPostPage = lazy(loaders['/news/:id']);

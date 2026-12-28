@@ -37,7 +37,7 @@ function ServicesTeaser() {
           {emergency.map((s) => (
             <li key={s.id} className="min-w-0 border-t border-limestone pt-3">
               <a href={s.url} className="block rounded-sm text-ink transition-colors hover:text-sea">
-                <span className="block font-display text-3xl font-semibold tabular-nums md:text-4xl">
+                <span className="block whitespace-nowrap font-display text-2xl font-semibold tabular-nums sm:text-3xl md:text-4xl">
                   {displayNumber(s.url)}
                 </span>
                 <span className="mt-1 block text-sm text-ink-soft">{s.title}</span>

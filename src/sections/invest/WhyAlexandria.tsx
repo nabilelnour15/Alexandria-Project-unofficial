@@ -1,6 +1,10 @@
+import PhotoCredit from '@/components/PhotoCredit';
 import SourceChip from '@/components/SourceChip';
 import type { FactId } from '@/data/facts';
 import { investData } from '@/data/investData';
+import { newsImages } from '@/data/newsImages';
+
+const { rail } = newsImages;
 
 type Reason = string | { text: string; factId?: FactId };
 const reasons = (investData.whyAlexandria.reasons as readonly Reason[]).map(
@@ -22,12 +26,15 @@ export default function WhyAlexandria() {
             </p>
             <figure className="mt-10">
               <img
-                src="/images/containers.jpeg"
-                alt=""
+                src={rail.src}
+                alt={rail.alt}
                 loading="lazy"
                 decoding="async"
                 className="aspect-[16/10] w-full rounded-lg object-cover outline outline-1 -outline-offset-1 outline-black/10"
               />
+              <figcaption>
+                <PhotoCredit credit={rail} className="mt-2" />
+              </figcaption>
             </figure>
           </div>
         </div>

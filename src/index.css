@@ -29,7 +29,7 @@
     --ink-soft: 74 88 102;    /* #4A5866 secondary text, 5.5:1 on limestone */
     --papyrus: 244 236 220;   /* #F4ECDC */
     --limestone: 232 223 204; /* #E8DFCC */
-    --limestone-wash: 246 242 234; /* #F6F2EA alternate light section */
+    --limestone-wash: 233 238 239; /* #E9EEEF alternate light section: cool, so it reads apart from white and warm papyrus */
     --gold: 196 154 58;       /* #C49A3A */
     --terracotta: 164 74 47;  /* #A44A2F */
     --seaglass: 95 168 160;   /* #5FA8A0 */
@@ -348,6 +348,26 @@
   outline: 3px solid rgb(var(--tram)) !important;
   outline-offset: 2px !important;
   box-shadow: 0 0 0 5px rgb(var(--ink)) !important;
+}
+
+/* "Print" in the trip planner prints the plan alone (the button adds the class). */
+@media print {
+  .print-trip header:not(.trip-day header),
+  .print-trip footer,
+  .print-trip main section:not(#plan),
+  .print-trip .no-print {
+    display: none !important;
+  }
+
+  .print-trip #plan {
+    background: none;
+    padding: 0;
+  }
+
+  .print-trip .trip-day {
+    break-inside: avoid;
+    padding: 0;
+  }
 }
 
 /* Reduced Motion */
