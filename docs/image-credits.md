@@ -22,3 +22,18 @@ Real photos used on the site, with their source and licence. Add a row whenever 
 | `public/images/white-sand-mediterranean-coast.jpg` | White-sand beach, Marsa Matrouh on Egypt's Mediterranean coast (not Alexandria itself; a few distant bathers, not identifiable) | Fayza | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Marsa_Matrouh_city_in_Egypt_on_the_northern_coast_of_the_Mediterranean_10.JPG) | 2026-10 |
 | `public/images/salt-works-lake-mariout.jpg` | Dried section of Lake Mariout, Alexandria, used for salt refining | TheEgyptian (English Wikipedia) | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Salt_refining-Lake_Mariout.JPG) | 2026-10 |
 | `public/images/great-library-corven-engraving.jpg` | O. von Corven's 19th-century artistic rendering of the Library of Alexandria (imagined, based on some archaeological evidence) | O. Von Corven (19th century) | Public domain | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ancientlibraryalex.jpg) | 2026-10 |
+
+## Materials on the 3D landmarks
+
+Scanned surfaces from [Poly Haven](https://polyhaven.com), all CC0 1.0 (no attribution required), added 2026-12. `scripts/build-landmark-textures.py` shrinks and recolours them. The granite, dome carving, Library wall, flats and sea in the same folder are drawn by that script.
+
+| Files in `public/textures/landmarks/` | Source |
+|---|---|
+| `limestone-*.webp` | [sandstone_blocks_05](https://polyhaven.com/a/sandstone_blocks_05) |
+| `ashlar-*.webp` | [sandstone_blocks_08](https://polyhaven.com/a/sandstone_blocks_08) |
+| `rock-*.webp` | [rock_face_03](https://polyhaven.com/a/rock_face_03) |
+| `plaster-*.webp` | [concrete_wall_003](https://polyhaven.com/a/concrete_wall_003) |
+| `brick-*.webp` | [castle_brick_02_red](https://polyhaven.com/a/castle_brick_02_red) |
+| `tiles-*.webp` | [clay_roof_tiles_02](https://polyhaven.com/a/clay_roof_tiles_02) |
+| `gravel-*.webp` | [stadium_limestone_gravel_floor](https://polyhaven.com/a/stadium_limestone_gravel_floor) |
+| `asphalt-*.webp` | [asphalt_02](https://polyhaven.com/a/asphalt_02) |

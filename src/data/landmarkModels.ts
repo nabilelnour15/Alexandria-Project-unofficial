@@ -2,7 +2,7 @@ import type { ModelId } from './placesData';
 
 /**
  * The 3D landmarks on /landmarks. Every size in `sizes` comes from the linked
- * source and is what components/landmarks/models.ts is built to; `guessed`
+ * source and is what components/landmarks/models/ is built to; `guessed`
  * says plainly what had to be judged from photographs instead.
  */
 export interface CameraView {
@@ -42,7 +42,7 @@ export const landmarkModels: readonly LandmarkModel[] = [
     summary:
       'Sultan Qaitbay built this fort in 1477–1479 to guard the harbour, on the ruins of the Pharos lighthouse.',
     status: 'Simplified model',
-    guessed: 'The outline and height of the outer walls, the turrets and the building on the roof are judged from photographs.',
+    guessed: 'The outline and height of the outer walls, the turrets, the building on the roof, the windows and the rocks are judged from photographs.',
     height: '17 m',
     sizes: [
       { label: 'Main tower', value: '30 × 30 m, 17 m high' },
@@ -70,7 +70,7 @@ export const landmarkModels: readonly LandmarkModel[] = [
       'One of the Seven Wonders of the ancient world. Earthquakes brought it down, and part of its stone lies on the seabed beside the citadel.',
     status: 'Reconstruction of a lost building',
     guessed:
-      'Nobody knows exactly how it looked. The model is 110 m high, within the published range, and the height of each stage, the windows and the statue are guesses.',
+      'Nobody knows exactly how it looked. The model is 110 m high, within the published range, and the height of each stage, the windows, the fire, the statue and the walled court are guesses.',
     height: '103–118 m, estimated',
     sizes: [
       { label: 'Height', value: '103–118 m, estimated (100–140 m in other works)' },
@@ -98,7 +98,7 @@ export const landmarkModels: readonly LandmarkModel[] = [
     summary:
       'A single granite column raised for the emperor Diocletian around AD 298, in what was the great temple of Serapis. Pompey had nothing to do with it.',
     status: 'Simplified model',
-    guessed: 'The base, the carved capital and the sphinx beside it are judged from photographs.',
+    guessed: 'The base, the carved capital and the sphinx are judged from photographs. The ruins, palms and blocks of flats around them only suggest the setting.',
     height: '26.85 m',
     sizes: [
       { label: 'Height', value: '26.85 m' },
@@ -122,7 +122,7 @@ export const landmarkModels: readonly LandmarkModel[] = [
     summary:
       'A small theatre with marble seats, found in the 1960s under a hill in the middle of the city.',
     status: 'Simplified model',
-    guessed: 'The height of the rows, the outer wall and the columns that still stand are judged from photographs.',
+    guessed: 'The height of the rows, the outer wall, the floor and the columns that still stand are judged from photographs. The flats behind only suggest the city.',
     height: 'About 7 m, judged from photographs',
     sizes: [
       { label: 'Width', value: 'About 33 m' },
@@ -149,7 +149,7 @@ export const landmarkModels: readonly LandmarkModel[] = [
     summary:
       'The city’s best-known mosque, rebuilt in the 1940s over the tomb of a 13th-century saint from Murcia in Spain.',
     status: 'Simplified model',
-    guessed: 'The size of the domes, the entrance and the carved bands are judged from photographs.',
+    guessed: 'The size of the domes, the entrance, the windows and all the carving are judged from photographs. The square and the flats behind only suggest the setting.',
     height: '73 m, the minaret',
     sizes: [
       { label: 'Minaret', value: 'About 73 m' },
@@ -177,7 +177,7 @@ export const landmarkModels: readonly LandmarkModel[] = [
     summary:
       'The modern library, opened in 2002 near where the ancient one stood. Its round roof tips towards the sea like a rising sun.',
     status: 'Simplified model',
-    guessed: 'The roof windows are simplified, and the carved letters on the wall are only hinted at. The planetarium is left out.',
+    guessed: 'The roof windows, the footbridge and the gardens are simplified. The carved signs are a selection placed by this site, not a copy of the wall. The planetarium is left out.',
     height: '32 m',
     sizes: [
       { label: 'Width of the circle', value: '160 m' },
@@ -200,7 +200,7 @@ export const landmarkModels: readonly LandmarkModel[] = [
     nameAr: 'كوبري ستانلي',
     summary: 'It carries the seafront road across Stanley Bay, with a pair of towers near each end.',
     status: 'Simplified model',
-    guessed: 'The four towers, the piers and the height above the water are judged from photographs.',
+    guessed: 'The four towers, the piers, the lamps and the height above the water are judged from photographs.',
     height: 'About 25 m, judged from photographs',
     sizes: [
       { label: 'Spans', value: 'Six, 46 m each' },

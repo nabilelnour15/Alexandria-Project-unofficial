@@ -54,8 +54,8 @@ export default function LandmarksPage() {
       <div className="alex-container pb-20 pt-6 md:pb-28 md:pt-10">
         <h1 className="text-[clamp(2.25rem,1.6rem+2.4vw,3.5rem)] text-ink">Landmarks in 3D</h1>
         <p className="mt-2 max-w-3xl text-pretty text-ink-soft">
-          Simple models built to published sizes. Turn them, go closer, or stand them side by side. The small blue figures are
-          people 1.7 m tall.
+          Models built to published sizes, with stone, sky and sunlight made to look real. Turn them, go closer, or stand them
+          side by side. The small blue figures are people 1.7 m tall.
         </p>
 
         <div ref={stage} role="group" aria-label="Choose a landmark" className="mt-5 scroll-mt-24">
@@ -97,6 +97,8 @@ export default function LandmarksPage() {
             </div>
             <p className="mt-2 text-sm text-ink-soft">
               Drag to turn. Use the buttons to go closer<span className="[@media(pointer:coarse)]:hidden">, or hold Ctrl and scroll</span>.
+              The picture sharpens when you stop. The ray-traced view follows light as it bounces between surfaces, so it takes
+              longer and uses more battery.
             </p>
           </div>
 
