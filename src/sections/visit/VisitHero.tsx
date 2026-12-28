@@ -1,4 +1,5 @@
 const SECTIONS = [
+  { href: '#plan', label: 'Build your trip' },
   { href: '#when', label: 'When to go' },
   { href: '#transport', label: 'Getting there and around' },
   { href: '#see', label: 'What to see' },

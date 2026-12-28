@@ -223,6 +223,23 @@ Tested in Chrome only; Safari and real phones still need a check.
 - [x] 🟠 The phone menu scrolls on short or zoomed screens (`Navbar.tsx`).
 - [x] 🟠 The footer no longer jumps on first load: the loading screen fills the viewport (`Loading.tsx`).
 
+### Visual upgrades from the UI/UX review (Dec 2026)
+- [x] Home hero: lighter photo with shade only behind the text, and News added to the section index (`Hero.tsx`).
+- [x] Home order: visit and news first, then the city, services, investment, projects and governor. The projects and governor teasers are shorter.
+- [x] Corniche photo strip on the home page; each photo opens that sight on Visit, in the right tab (`CornicheStrip.tsx`, `lib/sights.ts`).
+- [x] Alternate section background is now a cool grey, so it reads apart from white and papyrus (`--limestone-wash`).
+- [x] At 320px wide, `/about` and `/experience` no longer run wider than the screen.
+
+### Map, planner and 3D landmarks (Dec 2026)
+- [x] `/map`: landmarks and places with hours, directions and "Add to my trip" (`placesData.ts`, `components/map/`).
+- [x] `/map?view=districts`: 19 districts and 137 shiakhas and villages with population. Method and accuracy: [districts-data.md](districts-data.md).
+- [x] Trip planner on `/visit#plan`: day-by-day times, closed days, Ramadan hours, map route, share link, calendar file and print (`lib/tripPlanner.ts`, `sections/visit/planner/`).
+- [x] `/landmarks`: seven 3D models built to published sizes, and all of them side by side (`landmarkModels.ts`, `components/landmarks/`).
+- [x] Bigger photos on About, Visit, Live here and Projects, with links to the map, planner and 3D models.
+- [ ] Confirm by phone or in person: Library hours on Sunday, Roman Theatre closing time, and whether the Mahmoud Said Museum has fully reopened (sources disagree or don't say).
+- [ ] Asmak Shabaan: the site says Al Max, other sources give different addresses.
+- [ ] Try the map, planner and 3D page on a real phone, in Safari and Firefox, and with a screen reader.
+
 ## Phase 3: later
 - [ ] Layered city map: ancient coastline, today's Corniche and planned routes, with "indicative location" labels.
 - [ ] Full Arabic with right-to-left layout (i18n, `dir="rtl"`, logical spacing utilities).

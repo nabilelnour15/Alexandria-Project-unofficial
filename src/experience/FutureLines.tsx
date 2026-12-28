@@ -127,7 +127,7 @@ export default function FutureLines() {
         </div>
         <Link
           to="/projects"
-          className="mt-10 inline-flex min-h-10 items-center text-gold underline underline-offset-4 hover:text-papyrus"
+          className="mt-10 inline-flex min-h-10 items-center text-papyrus underline decoration-gold underline-offset-4 hover:text-white"
         >
           See all city projects
         </Link>

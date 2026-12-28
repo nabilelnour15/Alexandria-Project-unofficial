@@ -1,5 +1,6 @@
 import { facts, type FactId } from "./facts";
 import type { ImageCredit } from "./imageCredit";
+import type { ModelId } from "./placesData";
 
 // Optional `factId` fields point at an entry in ./facts so the UI can show a source chip.
 export interface FactSpec {
@@ -23,6 +24,8 @@ export interface TimelineEvent {
   image: string;
   /** Describes the photo when it does not show the event itself. */
   imageAlt?: string;
+  /** A 3D model on /landmarks that belongs to this era. */
+  model?: ModelId;
 }
 
 interface Landmark {
@@ -134,6 +137,7 @@ export const timelineEvents: TimelineEvent[] = [
     longDesc:
       "Following Alexander's death in 323 BCE, his general Ptolemy I Soter seized control of Egypt, establishing Alexandria as the capital of the Ptolemaic Kingdom. This era marked its transformation into the intellectual and commercial center of the Hellenistic world. The Great Library, founded around 295 BCE, became a vast collection of scrolls. The Pharos Lighthouse, completed around 280 BCE, towered over the harbour and was one of the Seven Wonders. The city grew into one of the largest in the ancient world, supported by thriving trade in grain, papyrus, and spices. Alexandria blended Greek, Egyptian, and Jewish cultures, producing the Septuagint translation of the Hebrew Bible.",
     image: "/images/lighthouse.jpg",
+    model: "pharos",
   },
   {
     year: "30 BCE",
@@ -142,6 +146,7 @@ export const timelineEvents: TimelineEvent[] = [
     longDesc:
       "After the defeat of Mark Antony and Cleopatra VII at the Battle of Actium, Octavian captured Alexandria in 30 BCE, marking the end of the Ptolemaic dynasty. Alexandria retained its status as a major commercial hub, exporting wheat and papyrus, becoming the second-largest city in the Roman Empire. Roman rule brought infrastructure improvements like aqueducts and baths, but also tensions and conflicts. Christianity spread, with figures like Origen contributing to theological scholarship, though the city faced periodic unrest, including the destruction of parts of the Library during civil conflicts.",
     image: "/images/Ancient-Roman-theater-alexandria.jpg",
+    model: "theatre",
   },
   {
     year: "641 CE",
@@ -160,6 +165,7 @@ export const timelineEvents: TimelineEvent[] = [
       "Earthquakes in the 14th century brought down what remained of the Pharos Lighthouse, which had collapsed by 1323. Between 1477 and 1479 the Mamluk sultan al-Ashraf Qaitbay built a fortress on its site at the eastern tip of Pharos island, reusing some of its stone, to guard the harbour against attack from the sea. The Citadel of Qaitbay still stands there today.",
     image: "/images/citadel.jpg",
     imageAlt: "The Citadel of Qaitbay",
+    model: "qaitbay",
   },
   {
     year: "1517",
@@ -185,6 +191,7 @@ export const timelineEvents: TimelineEvent[] = [
     longDesc:
       "In 2002, the Bibliotheca Alexandrina was inaugurated as a modern revival of the ancient Library, designed by Snøhetta. It serves as a library, museum, and cultural center. Alexandria has undergone urban revival, including waterfront redevelopment. In 2024, Alexandria and Tirana were named the first Mediterranean Capitals of Culture and Dialogue, for 2025, recognising the city's long history of exchange across the Mediterranean.",
     image: "/images/Alexandria_Bibliotheca.jpg",
+    model: "library",
   },
 ];
 

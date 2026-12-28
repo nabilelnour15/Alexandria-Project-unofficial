@@ -5,8 +5,11 @@ import { projectsData } from '@/data/projectsData';
 import { attractionCategories } from '@/data/visitData';
 import { services } from '@/data/servicesData';
 import { places } from '@/data/communityData';
+import { describe, places as mapPlaces } from '@/data/placesData';
+import { districts } from '@/data/districtsData';
+import { sightPath } from '@/lib/sights';
 
-export const searchTypeOrder = ['Page', 'News', 'Project', 'Visit', 'Service', 'Community'] as const;
+export const searchTypeOrder = ['Page', 'News', 'Project', 'Visit', 'Map', 'Service', 'Community'] as const;
 
 export type SearchType = (typeof searchTypeOrder)[number];
 
@@ -52,8 +55,17 @@ export const searchIndex: readonly SearchEntry[] = [
   ),
   ...attractionCategories.flatMap((c) =>
     c.items.map((a, i) =>
-      entry(`visit:${c.id}:${i}`, 'Visit', a.name, '/visit', `${c.label} · ${a.location}`, [a.desc]),
+      entry(`visit:${c.id}:${i}`, 'Visit', a.name, sightPath(a.name), `${c.label} · ${a.location}`, [a.desc]),
     ),
+  ),
+  entry('page:/visit#plan', 'Page', 'Trip planner', '/visit#plan', 'Day-by-day plan for your visit', ['itinerary schedule']),
+  entry('page:/landmarks', 'Page', 'Landmarks in 3D', '/landmarks', undefined, ['models pharos lighthouse']),
+  // Sights are listed above from visitData; the rest of the map is cafés, markets, hotels and beaches.
+  ...mapPlaces
+    .filter((p) => !p.sight)
+    .map((p) => entry(`map:${p.id}`, 'Map', p.name, `/map?place=${p.id}`, undefined, [p.nameAr, describe(p)])),
+  ...districts.map((d) =>
+    entry(`district:${d.id}`, 'Map', d.name, `/map?view=districts&district=${d.id}`, 'District', [d.nameAr, 'population']),
   ),
   ...services.map((s) =>
     entry(`service:${s.id}`, 'Service', s.title, '/live?tab=services', s.provider, [s.titleAr, s.category, s.note]),

@@ -5,13 +5,13 @@ import WhatToSee from './visit/WhatToSee';
 import ThingsToDo from './visit/ThingsToDo';
 import EatAndStay from './visit/EatAndStay';
 import VisitHelp from './visit/VisitHelp';
-import VisitTeaser from './visit/VisitTeaser';
+import TripPlanner from './visit/planner/TripPlanner';
 
-export default function Visit({ isTeaser = false }: { isTeaser?: boolean }) {
-  if (isTeaser) return <VisitTeaser />;
+export default function Visit() {
   return (
     <>
       <VisitHero />
+      <TripPlanner />
       <WhenToGo />
       <GettingAround />
       <WhatToSee />
