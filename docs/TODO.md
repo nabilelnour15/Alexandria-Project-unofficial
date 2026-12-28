@@ -216,6 +216,13 @@ Done with the design skills (frontend-design, make-interfaces-feel-better, react
 - [ ] 🟢 Dead code: `SectionTitle.tsx`, and `PlaceholderImage` (used only inside the commented-out Invest opportunities).
 - [ ] 🟢 Live here: a native speaker should check the Arabic hero line «الحياة في الإسكندرية».
 
+### Bugs from the UI/UX review (Dec 2026)
+Tested in Chrome only; Safari and real phones still need a check.
+- [x] 🔴 Visit: the page was about 605px wide on phones, which pushed the menu button off-screen (`WhenToGo.tsx`).
+- [x] 🟠 Filters, tabs and the News search no longer scroll the page back to the top (`ScrollToTop.tsx`).
+- [x] 🟠 The phone menu scrolls on short or zoomed screens (`Navbar.tsx`).
+- [x] 🟠 The footer no longer jumps on first load: the loading screen fills the viewport (`Loading.tsx`).
+
 ## Phase 3: later
 - [ ] Layered city map: ancient coastline, today's Corniche and planned routes, with "indicative location" labels.
 - [ ] Full Arabic with right-to-left layout (i18n, `dir="rtl"`, logical spacing utilities).

@@ -1,17 +1,24 @@
 import { useEffect, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigationType } from 'react-router-dom';
 
 const MAX_WAIT_MS = 2500;
 
 export default function ScrollToTop() {
-    const { pathname, hash, key } = useLocation();
+    const { pathname, search, hash, key } = useLocation();
+    const navigationType = useNavigationType();
     const prevPath = useRef<string | null>(null);
+    const prevSearch = useRef(search);
 
     // Runs on every navigation (location.key), so same-hash links re-scroll too.
     useEffect(() => {
         const pathChanged = prevPath.current !== null && prevPath.current !== pathname;
+        const searchChanged = prevSearch.current !== search;
         prevPath.current = pathname;
+        prevSearch.current = search;
         let raf = 0;
+
+        // Filters, tabs and search boxes replace the query string in place: keep the reader where they are.
+        if (navigationType === 'REPLACE' && !pathChanged && searchChanged) return;
 
         if (!hash) {
             window.scrollTo(0, 0);
@@ -54,7 +61,7 @@ export default function ScrollToTop() {
         raf = requestAnimationFrame(tryScroll);
 
         return () => cancelAnimationFrame(raf);
-    }, [key, pathname, hash]);
+    }, [key, pathname, search, hash, navigationType]);
 
     return null;
 }
