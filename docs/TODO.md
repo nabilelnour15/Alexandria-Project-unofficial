@@ -216,6 +216,32 @@ Done with the design skills (frontend-design, make-interfaces-feel-better, react
 - [ ] 🟢 Dead code: `SectionTitle.tsx`, and `PlaceholderImage` (used only inside the commented-out Invest opportunities).
 - [ ] 🟢 Live here: a native speaker should check the Arabic hero line «الحياة في الإسكندرية».
 
+### Bugs from the UI/UX review (Dec 2026)
+Tested in Chrome only; Safari and real phones still need a check.
+- [x] 🔴 Visit: the page was about 605px wide on phones, which pushed the menu button off-screen (`WhenToGo.tsx`).
+- [x] 🟠 Filters, tabs and the News search no longer scroll the page back to the top (`ScrollToTop.tsx`).
+- [x] 🟠 The phone menu scrolls on short or zoomed screens (`Navbar.tsx`).
+- [x] 🟠 The footer no longer jumps on first load: the loading screen fills the viewport (`Loading.tsx`).
+
+### Visual upgrades from the UI/UX review (Dec 2026)
+- [x] Home hero: lighter photo with shade only behind the text, and News added to the section index (`Hero.tsx`).
+- [x] Home order: visit and news first, then the city, services, investment, projects and governor. The projects and governor teasers are shorter.
+- [x] Corniche photo strip on the home page; each photo opens that sight on Visit, in the right tab (`CornicheStrip.tsx`, `lib/sights.ts`).
+- [x] Alternate section background is now a cool grey, so it reads apart from white and papyrus (`--limestone-wash`).
+- [x] At 320px wide, `/about` and `/experience` no longer run wider than the screen.
+
+### Map, planner and 3D landmarks (Dec 2026)
+- [x] `/map`: landmarks and places with hours, directions and "Add to my trip" (`placesData.ts`, `components/map/`).
+- [x] `/map?view=districts`: 19 districts and 137 shiakhas and villages with population. Method and accuracy: [districts-data.md](districts-data.md).
+- [x] Trip planner on `/visit#plan`: day-by-day times, closed days, Ramadan hours, map route, share link, calendar file and print (`lib/tripPlanner.ts`, `sections/visit/planner/`).
+- [x] `/landmarks`: seven 3D models built to published sizes, and all of them side by side (`landmarkModels.ts`, `components/landmarks/`).
+- [x] Realistic 3D landmarks: scanned stone, computed sky, soft shadows, light in the haze, morning/midday/sunset and an optional ray-traced view (`components/landmarks/engine/`).
+- [x] Library model rebuilt from the owner's plans, sections and photos: cut front, raised wing, roof grid, sunken sea side, pool, planetarium and footbridge.
+- [x] Bigger photos on About, Visit, Live here and Projects, with links to the map, planner and 3D models.
+- [ ] Confirm by phone or in person: Library hours on Sunday, Roman Theatre closing time, and whether the Mahmoud Said Museum has fully reopened (sources disagree or don't say).
+- [ ] Asmak Shabaan: the site says Al Max, other sources give different addresses.
+- [ ] Try the map, planner and 3D page on a real phone, in Safari and Firefox, and with a screen reader.
+
 ## Phase 3: later
 - [ ] Layered city map: ancient coastline, today's Corniche and planned routes, with "indicative location" labels.
 - [ ] Full Arabic with right-to-left layout (i18n, `dir="rtl"`, logical spacing utilities).

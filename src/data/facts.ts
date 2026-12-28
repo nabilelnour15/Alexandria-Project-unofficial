@@ -42,6 +42,20 @@ export const facts = defineFacts({
     confidence: 'Official',
     note: 'Total residents, not workforce. CAPMAS mid-2023 estimate was 5,546,663.',
   },
+  districtPopulation: {
+    id: 'districtPopulation',
+    label: 'Population by district, mid-2023',
+    value: '19 districts, 5,546,663 people',
+    numeric: 5_546_663,
+    unit: 'people',
+    source: {
+      label: 'CAPMAS estimates for 1 July 2023, as listed by City Population',
+      url: 'https://www.citypopulation.de/en/egypt/admin/02__al_iskandariyah/',
+    },
+    asOf: '2023-07',
+    confidence: 'Reported',
+    note: 'Per-district figures are in districtsData.ts and add up to this total. See docs/districts-data.md.',
+  },
   foundingYear: {
     id: 'foundingYear',
     label: 'Founded by Alexander the Great',

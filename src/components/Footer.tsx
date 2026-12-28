@@ -14,11 +14,14 @@ const footerLinks = {
   explore: [
     { name: 'About Alexandria', href: '/about' },
     { name: 'The governor', href: '/governor' },
+    { name: 'Districts and population', href: '/map?view=districts' },
     { name: 'City projects', href: '/projects' },
     { name: 'City briefing', href: '/news' },
   ],
   visit: [
-    { name: 'Plan your trip', href: '/visit' },
+    { name: 'Trip planner', href: '/visit#plan' },
+    { name: 'City map', href: '/map' },
+    { name: 'Landmarks in 3D', href: '/landmarks' },
     { name: 'Getting around', href: '/visit#transport' },
     { name: 'What to see', href: '/visit#see' },
     { name: 'When to go', href: '/visit#when' },

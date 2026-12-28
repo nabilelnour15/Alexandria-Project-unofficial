@@ -52,6 +52,24 @@ export const pageMeta = {
       alt: 'The reading hall of the Bibliotheca Alexandrina',
     },
   },
+  '/map': {
+    title: 'Map of Alexandria',
+    description:
+      'An interactive map of Alexandria: landmarks, museums, beaches, cafés and hotels, plus the city\'s 19 districts with their shiakhas, villages and population.',
+    image: {
+      src: '/images/Stanley-Bridge-alexandria.jpg',
+      alt: 'Stanley Bridge on the Alexandria Corniche',
+    },
+  },
+  '/landmarks': {
+    title: 'Landmarks in 3D',
+    description:
+      'Turn and compare simple 3D models of the Citadel of Qaitbay, the lost Pharos, Pompey\'s Pillar, the Bibliotheca Alexandrina and more, built from published measurements.',
+    image: {
+      src: '/images/citadel.jpg',
+      alt: 'The Citadel of Qaitbay on its headland at the mouth of the Eastern Harbour',
+    },
+  },
   '/live': {
     title: 'Live in Alexandria',
     description:

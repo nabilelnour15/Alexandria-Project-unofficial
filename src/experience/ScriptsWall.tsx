@@ -32,7 +32,7 @@ export default function ScriptsWall() {
         </p>
         <motion.div
           aria-hidden="true"
-          className="font-display text-4xl sm:text-5xl lg:text-6xl leading-tight space-y-3 mb-14"
+          className="font-display text-[clamp(1.75rem,9.5vw,2.25rem)] sm:text-5xl lg:text-6xl leading-tight space-y-3 mb-14"
           initial={reduce ? false : 'hidden'}
           whileInView="shown"
           viewport={onceInView}

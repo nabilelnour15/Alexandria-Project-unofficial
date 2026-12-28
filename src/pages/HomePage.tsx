@@ -1,7 +1,7 @@
 import Hero from '../sections/Hero';
 import ProjectsHero from '../sections/ProjectsHero';
 import About from '../sections/About';
-import Visit from '../sections/Visit';
+import VisitTeaser from '../sections/visit/VisitTeaser';
 import GovernorSection from '../sections/GovernorSection';
 import Invest from '../sections/Invest';
 import Services from '../sections/Services';
@@ -13,15 +13,16 @@ export default function HomePage() {
     return (
         <div className="bg-white">
             <PageMeta path="/" />
-            {/* Sequence follows the hero index. Backgrounds: dark photo, white, wash, white, ink, wash, white, white (ruled), papyrus. */}
+            {/* What readers come for first, then the city, then projects and government.
+                Backgrounds: photo and ink, wash, white, photo and wash, white, ink, wash, white, papyrus. */}
             <Hero />
+            <VisitTeaser />
+            <NewsTeaser />
             <About isTeaser />
-            <Visit isTeaser />
             <Services isTeaser />
             <Invest />
             <ProjectsHero />
             <GovernorSection />
-            <NewsTeaser />
             <CTA />
         </div>
     );

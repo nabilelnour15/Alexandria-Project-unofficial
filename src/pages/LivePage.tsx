@@ -1,9 +1,14 @@
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Map as MapIcon } from 'lucide-react';
 import PageMeta from '../components/PageMeta';
+import PhotoCredit from '../components/PhotoCredit';
+import { newsImages } from '../data/newsImages';
 import Services from '../sections/Services';
 import Community from '../sections/Community';
 import GettingAround from '../sections/GettingAround';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+
+const { beach } = newsImages;
 
 const TABS = [
   { id: 'services', label: 'Services' },
@@ -30,7 +35,8 @@ export default function LivePage() {
       <PageMeta path="/live" />
 
       <header className="wall-of-scripts relative bg-ink py-16 text-white md:py-20">
-        <div className="alex-container">
+        <div className="alex-container grid items-end gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
           <p lang="ar" dir="rtl" className="text-left text-2xl text-white/70">
             الحياة في الإسكندرية
           </p>
@@ -40,6 +46,29 @@ export default function LivePage() {
           <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-white/80 md:text-xl">
             Where to go for everyday services, what's on through the year, and how to get around.
           </p>
+          <Link
+            to="/map?view=districts"
+            className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold text-white underline decoration-gold decoration-2 underline-offset-4 transition-colors hover:text-gold"
+          >
+            <MapIcon className="h-5 w-5" aria-hidden="true" />
+            Find your district and its population
+          </Link>
+          </div>
+          <figure className="lg:col-span-5">
+            <img
+              src={beach.src}
+              alt={beach.alt}
+              width={beach.width}
+              height={beach.height}
+              fetchPriority="high"
+              decoding="async"
+              className="aspect-[3/2] w-full rounded-lg object-cover outline outline-1 -outline-offset-1 outline-white/10"
+            />
+            <figcaption className="mt-2 text-sm text-white/70">
+              Beach cabins at Stanley.
+              <PhotoCredit credit={beach} className="mt-1 !text-white/70 [&_a:hover]:text-white" />
+            </figcaption>
+          </figure>
         </div>
       </header>
 

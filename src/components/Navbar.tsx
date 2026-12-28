@@ -209,7 +209,8 @@ export default function Navbar({
         <div
           id="mobile-menu"
           inert={!isMobileMenuOpen}
-          className={`lg:hidden absolute top-full left-0 right-0 bg-white border-b border-limestone transition-all duration-300 ${isMobileMenuOpen
+          // Page scroll is locked while open, so the menu itself must scroll on short or zoomed screens
+          className={`lg:hidden absolute top-full left-0 right-0 overflow-y-auto overscroll-contain bg-white border-b border-limestone transition-all duration-300 ${banner ? 'max-h-[calc(100dvh-7.25rem)]' : 'max-h-[calc(100dvh-5rem)]'} ${isMobileMenuOpen
             ? 'opacity-100 translate-y-0'
             : 'opacity-0 -translate-y-4 pointer-events-none'
             }`}
