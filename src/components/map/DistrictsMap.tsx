@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
-import { LngLatBounds, type ExpressionSpecification, type MapLayerMouseEvent } from 'maplibre-gl';
+import { LngLatBounds, type ExpressionSpecification, type MapLayerMouseEvent, type PaddingOptions } from 'maplibre-gl';
+import { Box, Map as MapIcon } from 'lucide-react';
 import { palette, seaRamp } from '@/lib/palette';
 import { densityOf, densitySteps, districtById, people, unitById } from '@/lib/districts';
-import { GOVERNORATE_BOX, loadUnits, type UnitsFile } from './baseMap';
+import { GOVERNORATE_BOX, loadUnits, type LngLatBox, type UnitsFile } from './baseMap';
 import { reducedMotion } from '@/lib/motion';
 import { useBaseMap } from './useBaseMap';
+import { useRoom } from './useRoom';
 import MapFrame from './MapFrame';
 
 export type DistrictLevel = 'districts' | 'units';
@@ -17,6 +19,24 @@ const colorBy = (property: string): ExpressionSpecification => [
   NO_DATA,
   ['step', ['get', property], seaRamp[0], ...densitySteps.flatMap((s, i) => [s, seaRamp[i + 1]])],
 ] as unknown as ExpressionSpecification;
+
+/**
+ * Taller means more crowded, in proportion: twice the people per km² stands twice as high.
+ * Heights follow the zoom, so the tallest is always about this many pixels at full size.
+ */
+const TALLEST_PX = 170;
+/** Where nearly everyone lives, for the tilted view. */
+const CROWDED_BOX: LngLatBox = [[29.62, 31.02], [30.12, 31.33]];
+const VIEW = { bearing: -24, pitch: 52 } as const;
+const highest = {
+  districts: Math.max(...[...districtById.values()].map((d) => densityOf(d) ?? 0)),
+  units: Math.max(...[...unitById.values()].map((u) => densityOf(u) ?? 0)),
+};
+const heightBy = (level: DistrictLevel): ExpressionSpecification => {
+  const share: ExpressionSpecification = ['/', ['coalesce', ['get', level === 'units' ? 'unit' : 'district'], 0], highest[level]];
+  const metres = (zoom: number) => (TALLEST_PX * 40_075_016.7 * Math.cos((31.2 * Math.PI) / 180)) / (512 * 2 ** zoom);
+  return ['interpolate', ['exponential', 0.5], ['zoom'], 7, ['*', share, metres(7)], 17, ['*', share, metres(17)]] as unknown as ExpressionSpecification;
+};
 
 const boxOfDistrict = ({ units }: UnitsFile, districtId: string, unitId?: string) => {
   const box = new LngLatBounds();
@@ -33,27 +53,33 @@ export default function DistrictsMap({
   districtId,
   unitId,
   onSelect,
+  padding,
   className,
 }: {
   level: DistrictLevel;
   districtId?: string;
   unitId?: string;
   onSelect: (districtId: string, unitId?: string) => void;
+  /** Room taken by panels that float over the map. */
+  padding: PaddingOptions;
   className?: string;
 }) {
-  const { container, state, base } = useBaseMap(GOVERNORATE_BOX, 'Map of population density in Alexandria Governorate');
+  const { container, state, base, styled } = useBaseMap({ bounds: GOVERNORATE_BOX, label: 'Map of population density in Alexandria Governorate', tilts: true });
   const map = base?.map;
   const [file, setFile] = useState<UnitsFile>();
   const [failed, setFailed] = useState(false);
+  const [raised, setRaised] = useState(true);
   const [tip, setTip] = useState<{ x: number; y: number; unitId: string }>();
+
+  const room = useRoom(map, padding);
 
   // Outlines go on once, under the street names.
   useEffect(() => {
-    if (!map) return;
+    if (!map || !styled) return;
     let gone = false;
     loadUnits()
       .then((data) => {
-        if (gone) return;
+        if (gone || map.getSource('units')) return;
         const labels = map.getStyle().layers.filter((l) => l.type === 'symbol').map((l) => l.id);
         const below = labels[0];
         // Dark text on a white edge, so names read on every shade of blue.
@@ -77,7 +103,8 @@ export default function DistrictsMap({
           },
         });
         map.addSource('borders', { type: 'geojson', data: data.borders });
-        map.addLayer({ id: 'density', type: 'fill', source: 'units', paint: { 'fill-opacity': 0.82 } }, below);
+        map.addLayer({ id: 'density', type: 'fill-extrusion', source: 'units', paint: { 'fill-extrusion-opacity': 0.9, 'fill-extrusion-height': 0 } }, below);
+        map.setLight({ anchor: 'viewport', position: [1.4, 200, 40], intensity: 0.28 });
         map.addLayer({ id: 'unit-lines', type: 'line', source: 'units', paint: { 'line-color': '#fff', 'line-width': 0.8, 'line-opacity': 0.8 } }, below);
         map.addLayer({ id: 'district-lines', type: 'line', source: 'borders', paint: { 'line-color': palette.ink, 'line-width': 1.2 } }, below);
         map.addLayer({ id: 'picked', type: 'line', source: 'units', filter: ['==', ['get', 'id'], ''], layout: { 'line-join': 'round' }, paint: { 'line-color': '#F2C230', 'line-width': 3.5 } }, below);
@@ -90,22 +117,31 @@ export default function DistrictsMap({
     return () => {
       gone = true;
     };
-  }, [map]);
+  }, [map, styled]);
 
   useEffect(() => {
-    if (!map || !file) return;
-    map.setPaintProperty('density', 'fill-color', colorBy(level === 'units' ? 'unit' : 'district'));
-    map.setLayoutProperty('unit-lines', 'visibility', level === 'units' ? 'visible' : 'none');
-  }, [map, file, level]);
-
-  useEffect(() => {
-    if (!map || !file) return;
+    if (!map || !styled || !file) return;
+    const color = colorBy(level === 'units' ? 'unit' : 'district');
+    const picked: ExpressionSpecification = unitId ? ['==', ['get', 'id'], unitId] : ['==', ['get', 'd'], districtId ?? ''];
+    // Outlines lie on the ground, so a raised area shows it is chosen by its colour.
+    map.setPaintProperty('density', 'fill-extrusion-color', raised ? ['case', picked, palette.gold, color] : color);
+    map.setPaintProperty('density', 'fill-extrusion-height', raised ? heightBy(level) : 0);
+    for (const id of ['picked', 'district-lines']) map.setLayoutProperty(id, 'visibility', raised ? 'none' : 'visible');
+    map.setLayoutProperty('unit-lines', 'visibility', !raised && level === 'units' ? 'visible' : 'none');
     map.setFilter('picked', unitId ? ['==', ['get', 'id'], unitId] : ['==', ['get', 'd'], districtId ?? '']);
     // Inside a district every shiakha outline is drawn; the shared ones read as a light grid.
     map.setPaintProperty('picked', 'line-width', unitId ? 3.5 : 1.6);
-    const box = districtId ? boxOfDistrict(file, districtId, unitId) : new LngLatBounds(...GOVERNORATE_BOX);
-    if (!box.isEmpty()) map.fitBounds(box, { padding: 40, maxZoom: 15, animate: !reducedMotion() });
-  }, [map, file, districtId, unitId]);
+  }, [map, styled, file, level, raised, districtId, unitId]);
+
+  useEffect(() => {
+    if (!map || !file) return;
+    const box = districtId ? boxOfDistrict(file, districtId, unitId) : new LngLatBounds(...(raised ? CROWDED_BOX : GOVERNORATE_BOX));
+    if (!box.isEmpty()) {
+      const view = raised ? VIEW : { bearing: 0, pitch: 0 };
+      const camera = map.cameraForBounds(box, { bearing: view.bearing, padding: 24, maxZoom: 14 });
+      map.easeTo({ ...view, center: camera?.center, zoom: camera?.zoom, padding: room.current, duration: reducedMotion() ? 0 : 900 });
+    }
+  }, [map, file, districtId, unitId, raised, room]);
 
   useEffect(() => {
     if (!map || !file) return;
@@ -138,7 +174,17 @@ export default function DistrictsMap({
   const tipFor = level === 'units' ? tipUnit : tipDistrict;
 
   return (
-    <MapFrame container={container} state={failed ? 'failed' : state} className={className}>
+    <MapFrame container={container} state={failed ? 'failed' : state} className={className} covered={padding.bottom}>
+      {file && (
+        <button
+          type="button"
+          onClick={() => setRaised(!raised)}
+          className="absolute right-14 top-2.5 z-10 inline-flex min-h-10 items-center gap-2 rounded-md bg-white px-3 text-sm font-semibold text-ink shadow-md transition-colors hover:text-sea"
+        >
+          {raised ? <MapIcon className="h-4 w-4" aria-hidden="true" /> : <Box className="h-4 w-4" aria-hidden="true" />}
+          {raised ? 'Flat map' : '3D map'}
+        </button>
+      )}
       {tip && tipFor && (
         <div
           aria-hidden="true"

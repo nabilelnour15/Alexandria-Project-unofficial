@@ -34,7 +34,7 @@ export default function PlaceDetail({ place, onBack }: { place: Place; onBack: (
         />
       )}
       <div>
-        <h3 ref={heading} tabIndex={-1} className="text-3xl text-ink !outline-none !shadow-none">
+        <h3 ref={heading} tabIndex={-1} className="text-3xl text-ink">
           {place.name}
         </h3>
         {place.nameAr && (

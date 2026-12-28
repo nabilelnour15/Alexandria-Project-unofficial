@@ -21,5 +21,19 @@ export const mapPalette = {
   green: '#DDE8DC',
 } as const;
 
+/** The visitor map: deep sea and warm land, so the shape of the bay stands out. */
+export const cityPalette = {
+  land: '#F0E6D2',
+  water: '#1F6382',
+  shallow: '#5FA8A0',
+  green: '#CBD6AE',
+  road: '#FFFDF8',
+  roadEdge: '#D8C9A9',
+  block: '#E6D9BF',
+  blockTall: '#D9C7A2',
+  sky: '#7FB2CC',
+  horizon: '#F3E3C4',
+} as const;
+
 /** One-hue scale for magnitude, light to dark. */
 export const seaRamp = ['#DCE8F0', '#A9C6D9', '#6E9DBC', '#35719A', '#0B3C5D'] as const;

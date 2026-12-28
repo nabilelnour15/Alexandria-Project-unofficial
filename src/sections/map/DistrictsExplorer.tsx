@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Search } from 'lucide-react';
 import RouteErrorBoundary from '@/components/RouteErrorBoundary';
@@ -8,6 +9,7 @@ import { districts } from '@/data/districtsData';
 import { approx, area, densityLabels, densityOf, districtById, findUnits, people, unitById, unitsOf } from '@/lib/districts';
 import { seaRamp } from '@/lib/palette';
 import { cn } from '@/lib/utils';
+import { useMapStage } from './mapStage';
 
 const DistrictsMap = lazy(() => import('@/components/map/DistrictsMap'));
 
@@ -42,7 +44,7 @@ function DistrictPanel({ id, unitId, onSelect, onBack }: { id: string; unitId?: 
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         All districts
       </button>
-      <h3 ref={heading} id="district-name" tabIndex={-1} className="mt-2 text-3xl text-ink !outline-none !shadow-none">
+      <h3 ref={heading} id="district-name" tabIndex={-1} className="mt-2 text-3xl text-ink">
         {district.name}
       </h3>
       <p lang="ar" dir="rtl" className="w-fit text-xl text-ink-soft">
@@ -99,10 +101,10 @@ function DistrictPanel({ id, unitId, onSelect, onBack }: { id: string; unitId?: 
 }
 
 export default function DistrictsExplorer() {
+  const { slot, wide, setSheet, padding, scrollToTop } = useMapStage();
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState('');
   const searchId = useId();
-  const top = useRef<HTMLDivElement>(null);
   const unit = unitById.get(params.get('unit') ?? '');
   const [level, setLevel] = useState<DistrictLevel>(unit ? 'units' : 'districts');
   const district = unit ? districtById.get(unit.districtId) : districtById.get(params.get('district') ?? '');
@@ -112,9 +114,10 @@ export default function DistrictsExplorer() {
     (districtId?: string, unitId?: string) => {
       setParams(unitId ? { view: 'districts', unit: unitId } : districtId ? { view: 'districts', district: districtId } : { view: 'districts' }, { replace: true });
       if (unitId) setLevel('units');
-      if (districtId && top.current && top.current.getBoundingClientRect().top < 0) top.current.scrollIntoView({ block: 'start' });
+      scrollToTop();
+      if (!wide && districtId) setSheet('half');
     },
-    [setParams, setLevel],
+    [setParams, setLevel, scrollToTop, wide, setSheet],
   );
 
   const lastId = useRef<string | undefined>(undefined);
@@ -130,7 +133,7 @@ export default function DistrictsExplorer() {
 
   return (
     <div>
-      <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4">
         <fieldset>
           <legend className="mb-2 font-semibold text-ink">Shade the map by</legend>
           <div className="inline-flex rounded-md border border-ink/20 bg-white p-1">
@@ -150,7 +153,7 @@ export default function DistrictsExplorer() {
             ))}
           </div>
         </fieldset>
-        <div className="sm:w-80">
+        <div>
           <label htmlFor={searchId} className="mb-2 block font-semibold text-ink">
             Find a shiakha or village
           </label>
@@ -194,39 +197,30 @@ export default function DistrictsExplorer() {
         </div>
       )}
 
-      <div ref={top} className="mt-4 grid scroll-mt-28 gap-6 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-8">
-        <div>
-          <RouteErrorBoundary silent>
-            <Suspense
-              fallback={
-                <div role="status" className="grid h-[60vh] min-h-80 place-items-center rounded-lg bg-sea-mist text-sm font-semibold text-sea lg:h-[42rem]">
-                  Loading the map…
-                </div>
-              }
-            >
-              <DistrictsMap
-                level={level}
-                districtId={district?.id}
-                unitId={unit?.id}
-                onSelect={select}
-                className="h-[60vh] min-h-80 lg:h-[42rem]"
-              />
-            </Suspense>
-          </RouteErrorBoundary>
-          <div className="mt-3">
-            <p className="text-sm font-semibold text-ink">People per km², 2023</p>
-            <ul className="mt-1 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-soft">
-              {densityLabels.map((label, i) => (
-                <li key={label} className="flex items-center gap-2">
-                  <span aria-hidden="true" className="h-3.5 w-6 rounded-sm outline outline-1 outline-ink/15" style={{ backgroundColor: seaRamp[i] }} />
-                  {label}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+      <div className="mt-4 rounded-lg bg-limestone-wash p-3">
+        <p className="text-sm font-semibold text-ink">People per km², 2023</p>
+        <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-soft">
+          {densityLabels.map((label, i) => (
+            <li key={label} className="flex items-center gap-2">
+              <span aria-hidden="true" className="h-3.5 w-5 rounded-sm outline outline-1 outline-ink/15" style={{ backgroundColor: seaRamp[i] }} />
+              {label}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-1 text-sm text-ink-soft">On the 3D map, taller also means more crowded.</p>
+      </div>
 
-        <div className="lg:h-[45rem] lg:overflow-y-auto lg:pr-2">
+      {slot &&
+        createPortal(
+          <RouteErrorBoundary silent>
+            <Suspense fallback={<div role="status" className="grid h-full place-items-center bg-sea-mist text-sm font-semibold text-sea">Loading the map…</div>}>
+              <DistrictsMap level={level} districtId={district?.id} unitId={unit?.id} onSelect={select} padding={padding} className="h-full" />
+            </Suspense>
+          </RouteErrorBoundary>,
+          slot,
+        )}
+
+        <div className="mt-6">
           {district ? (
             <DistrictPanel id={district.id} unitId={unit?.id} onSelect={select} onBack={back} />
           ) : (
@@ -254,7 +248,6 @@ export default function DistrictsExplorer() {
             </section>
           )}
         </div>
-      </div>
     </div>
   );
 }

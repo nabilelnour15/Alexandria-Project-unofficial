@@ -147,7 +147,7 @@ export default function DayCard({ day, index, dayCount, used, baseLabel, mapOpen
   return (
     <article aria-labelledby={`day-${index}`} className="trip-day rounded-lg bg-white p-5 sm:p-7">
       <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3 id={`day-${index}`} tabIndex={-1} className="text-3xl text-ink !outline-none !shadow-none">
+        <h3 id={`day-${index}`} tabIndex={-1} className="text-3xl text-ink">
           {title}
         </h3>
         {day.date && <p className="font-semibold text-sea">{dayName.format(day.date)}</p>}
