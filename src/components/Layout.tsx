@@ -88,7 +88,7 @@ export default function Layout() {
       />
       {/* Reserve the banner's height so it does not cover the top of each page */}
       {showBanner && <div aria-hidden="true" className={DISCLAIMER_BANNER_HEIGHT} />}
-      <main id="main-content" tabIndex={-1} className="focus:outline-none">
+      <main id="main-content" tabIndex={-1} className={`focus:outline-none ${showBanner ? '[--banner:3rem] sm:[--banner:2.25rem]' : ''}`}>
         {/* Transparent-navbar pages get a dark fallback so the white nav stays legible */}
         <RouteErrorBoundary key={pathname}>
           <Suspense fallback={<Loading dark={!isInternal} />}>

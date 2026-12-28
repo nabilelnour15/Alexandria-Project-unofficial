@@ -38,8 +38,10 @@ const all: Blueprint = {
 
 export const blueprints: Record<BuiltId, Blueprint> = { qaitbay, pharos, pillar, theatre, mursi, library, stanley, all };
 
-export function buildModel(id: BuiltId): Map<SurfaceId, BufferGeometry> {
+/** `alone` leaves out the surroundings, and `smallest` every part under that many metres. */
+export function buildModel(id: BuiltId, { alone = false, smallest = 0 } = {}): Map<SurfaceId, BufferGeometry> {
   const k = new Kit(id.length * 7919 + 13);
-  blueprints[id].build(k, true);
+  k.smallest = smallest;
+  blueprints[id].build(k, !alone);
   return k.finish();
 }

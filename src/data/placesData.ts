@@ -78,6 +78,8 @@ export type ModelId = 'pharos' | 'qaitbay' | 'pillar' | 'theatre' | 'mursi' | 's
 export interface Place {
   readonly id: string;
   readonly name: string;
+  /** For labels on the map, where the full name is too long. */
+  readonly short?: string;
   readonly nameAr?: string;
   readonly kind: PlaceKind;
   readonly area: Area;
@@ -102,7 +104,7 @@ const MONUMENTS = 'Egyptian ministry of tourism and antiquities';
 export const places: readonly Place[] = [
   // ---- Landmarks -----------------------------------------------------------
   {
-    id: 'qaitbay', name: 'Citadel of Qaitbay', nameAr: 'قلعة قايتباي', kind: 'sight', area: 'anfushi',
+    id: 'qaitbay', name: 'Citadel of Qaitbay', short: 'Qaitbay Citadel', nameAr: 'قلعة قايتباي', kind: 'sight', area: 'anfushi',
     at: [29.8854, 31.21375], sight: 'Citadel of Qaitbay', minutes: 75, interests: ['ancient', 'sea', 'family'], weight: 3, model: 'qaitbay',
     hours: {
       open: '09:00', lastEntry: '17:00', ramadanLastEntry: '15:00',
@@ -113,7 +115,7 @@ export const places: readonly Place[] = [
     tip: 'Windy even in summer. The walk along the breakwater gives the best view back to the city.',
   },
   {
-    id: 'catacombs', name: 'Catacombs of Kom el Shoqafa', nameAr: 'مقابر كوم الشقافة', kind: 'sight', area: 'karmouz',
+    id: 'catacombs', name: 'Catacombs of Kom el Shoqafa', short: 'Catacombs', nameAr: 'مقابر كوم الشقافة', kind: 'sight', area: 'karmouz',
     at: [29.89304, 31.17854], sight: 'Catacombs of Kom el Shoqafa', minutes: 60, interests: ['ancient'], weight: 3,
     hours: {
       open: '09:00', lastEntry: '16:00', ramadanLastEntry: '15:00',
@@ -124,7 +126,7 @@ export const places: readonly Place[] = [
     tip: 'The way in is a spiral stair cut deep into the rock, so it is hard for anyone who finds steps difficult.',
   },
   {
-    id: 'pillar', name: "Pompey's Pillar and the Serapeum", nameAr: 'عمود السواري والسرابيوم', kind: 'sight', area: 'karmouz',
+    id: 'pillar', name: "Pompey's Pillar and the Serapeum", short: "Pompey's Pillar", nameAr: 'عمود السواري والسرابيوم', kind: 'sight', area: 'karmouz',
     at: [29.89631, 31.18217], sight: "Pompey's Pillar", minutes: 45, interests: ['ancient'], weight: 2, model: 'pillar',
     hours: {
       open: '09:00', lastEntry: '16:00', ramadanLastEntry: '15:00',
@@ -135,7 +137,7 @@ export const places: readonly Place[] = [
     tip: 'Little shade. It is a short ride from the catacombs, so see them together.',
   },
   {
-    id: 'theatre', name: 'Roman Theatre, Kom el-Dikka', nameAr: 'المسرح الروماني بكوم الدكة', kind: 'sight', area: 'downtown',
+    id: 'theatre', name: 'Roman Theatre, Kom el-Dikka', short: 'Roman Theatre', nameAr: 'المسرح الروماني بكوم الدكة', kind: 'sight', area: 'downtown',
     at: [29.90405, 31.19464], sight: 'Roman Theatre', minutes: 60, interests: ['ancient'], weight: 3, model: 'theatre',
     hours: {
       open: '09:00', lastEntry: '16:00', ramadanLastEntry: '15:00',
@@ -162,7 +164,7 @@ export const places: readonly Place[] = [
   },
   // ---- Museums ---------------------------------------------------------------
   {
-    id: 'library', name: 'Bibliotheca Alexandrina', nameAr: 'مكتبة الإسكندرية', kind: 'museum', area: 'shatby',
+    id: 'library', name: 'Bibliotheca Alexandrina', short: 'Library', nameAr: 'مكتبة الإسكندرية', kind: 'museum', area: 'shatby',
     at: [29.90896, 31.20866], sight: 'Bibliotheca Alexandrina', minutes: 120, interests: ['museums', 'city', 'family'], weight: 3, model: 'library',
     hours: {
       open: '10:00', lastEntry: '16:00', closedOn: [5], lastEntryOn: { 0: '12:30', 6: '12:30' },
@@ -173,7 +175,7 @@ export const places: readonly Place[] = [
     tip: 'The planetarium and the museums inside have their own times and tickets.',
   },
   {
-    id: 'planetarium', name: 'Planetarium Science Center', nameAr: 'مركز القبة السماوية العلمي', kind: 'museum', area: 'shatby',
+    id: 'planetarium', name: 'Planetarium Science Center', short: 'Planetarium', nameAr: 'مركز القبة السماوية العلمي', kind: 'museum', area: 'shatby',
     at: [29.90814, 31.20897], sight: 'Planetarium Science Center', minutes: 45, interests: ['family'], weight: 1,
     hours: {
       open: '10:00', lastEntry: '15:00', closedOn: [5], lastEntryOn: { 0: '12:30', 6: '12:30' },
@@ -183,7 +185,7 @@ export const places: readonly Place[] = [
     },
   },
   {
-    id: 'national-museum', name: 'Alexandria National Museum', nameAr: 'متحف الإسكندرية القومي', kind: 'museum', area: 'downtown',
+    id: 'national-museum', name: 'Alexandria National Museum', short: 'National Museum', nameAr: 'متحف الإسكندرية القومي', kind: 'museum', area: 'downtown',
     at: [29.91315, 31.20111], sight: 'Alexandria National Museum', minutes: 75, interests: ['museums', 'ancient'], weight: 3,
     hours: {
       open: '09:00', lastEntry: '16:00', ramadanLastEntry: '14:00',
@@ -240,23 +242,23 @@ export const places: readonly Place[] = [
   },
   // ---- Faith -----------------------------------------------------------------
   {
-    id: 'mursi', name: 'El-Mursi Abul-Abbas Mosque', nameAr: 'مسجد أبي العباس المرسي', kind: 'faith', area: 'anfushi',
+    id: 'mursi', name: 'El-Mursi Abul-Abbas Mosque', short: 'El-Mursi Mosque', nameAr: 'مسجد أبي العباس المرسي', kind: 'faith', area: 'anfushi',
     at: [29.88225, 31.20566], sight: 'El-Mursi Abul-Abbas Mosque', minutes: 30, interests: ['faith', 'city'], weight: 2, model: 'mursi',
     tip: 'Go between prayers and avoid Friday midday. Dress modestly, cover hair (women) and leave shoes at the door.',
   },
   {
-    id: 'st-mark', name: "St. Mark's Cathedral", nameAr: 'الكاتدرائية المرقسية', kind: 'faith', area: 'downtown',
+    id: 'st-mark', name: "St. Mark's Cathedral", short: "St. Mark's", nameAr: 'الكاتدرائية المرقسية', kind: 'faith', area: 'downtown',
     at: [29.8994, 31.19829], sight: "St. Mark's Cathedral", minutes: 30, interests: ['faith'], weight: 1,
     tip: 'Visit outside services and dress modestly.',
   },
   {
-    id: 'synagogue', name: 'Eliyahu Hanavi Synagogue', nameAr: 'معبد إلياهو هانبي', kind: 'faith', area: 'downtown',
+    id: 'synagogue', name: 'Eliyahu Hanavi Synagogue', short: 'Synagogue', nameAr: 'معبد إلياهو هانبي', kind: 'faith', area: 'downtown',
     at: [29.90028, 31.19889], sight: 'Eliyahu Hanavi Synagogue',
     tip: 'No reliable public timetable. Arrange a visit in advance, and carry your passport for the security check.',
   },
   // ---- Sea and gardens -------------------------------------------------------
   {
-    id: 'montaza', name: 'Montaza Palace gardens', nameAr: 'حدائق المنتزه', kind: 'sea', area: 'montaza',
+    id: 'montaza', name: 'Montaza Palace gardens', short: 'Montaza', nameAr: 'حدائق المنتزه', kind: 'sea', area: 'montaza',
     at: [30.01779, 31.28761], sight: 'Montaza Palace', minutes: 105, interests: ['sea', 'family', 'city'], weight: 3,
     hours: {
       open: '08:00', lastEntry: '21:00',
@@ -321,7 +323,7 @@ export const places: readonly Place[] = [
     at: [29.88548, 31.20507], blurb: 'Seafood priced by weight, with harbour views near Qaitbay.',
   },
   {
-    id: 'white-and-blue', name: 'White and Blue (Greek Club)', nameAr: 'النادي البحري اليوناني', kind: 'food', area: 'anfushi',
+    id: 'white-and-blue', name: 'White and Blue (Greek Club)', short: 'Greek Club', nameAr: 'النادي البحري اليوناني', kind: 'food', area: 'anfushi',
     at: [29.8837, 31.21218], blurb: 'Seafood and Greek dishes on a terrace over the Eastern Harbour.',
   },
   {
@@ -338,7 +340,7 @@ export const places: readonly Place[] = [
   },
   // ---- Markets and shops -------------------------------------------------------
   {
-    id: 'french-market', name: 'Souq El-Faransawy (French Market)', nameAr: 'السوق الفرنسي', kind: 'market', area: 'downtown',
+    id: 'french-market', name: 'Souq El-Faransawy (French Market)', short: 'French Market', nameAr: 'السوق الفرنسي', kind: 'market', area: 'downtown',
     at: [29.89492, 31.19865], blurb: 'Crowded lanes of cloth, household goods and food in Mansheya, a short walk from the old antiques streets of Attarin.',
     minutes: 45, interests: ['city'], weight: 1,
   },
@@ -348,7 +350,7 @@ export const places: readonly Place[] = [
     minutes: 25, interests: ['city'], weight: 1,
   },
   {
-    id: 'san-stefano', name: 'San Stefano Grand Plaza', nameAr: 'سان ستيفانو', kind: 'market', area: 'stanley',
+    id: 'san-stefano', name: 'San Stefano Grand Plaza', short: 'San Stefano', nameAr: 'سان ستيفانو', kind: 'market', area: 'stanley',
     at: [29.96678, 31.24548], blurb: 'Large seafront mall with a cinema and food court, beside the Four Seasons.',
   },
   {

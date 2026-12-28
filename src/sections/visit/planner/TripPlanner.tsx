@@ -186,7 +186,7 @@ export default function TripPlanner() {
           <div className="mt-8">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-2xl">
-                <h3 ref={result} tabIndex={-1} className="scroll-mt-28 text-4xl text-ink !outline-none !shadow-none">
+                <h3 ref={result} tabIndex={-1} className="scroll-mt-28 text-4xl text-ink">
                   {days.length === 1 ? 'Your day in Alexandria' : `Your ${days.length} days in Alexandria`}
                 </h3>
                 <p className="mt-2 text-pretty text-ink-soft">
@@ -248,7 +248,7 @@ export default function TripPlanner() {
                 </div>
                 <RouteErrorBoundary silent>
                   <Suspense fallback={<div role="status" className="grid h-96 place-items-center rounded-lg bg-sea-mist text-sm font-semibold text-sea">Loading the map…</div>}>
-                    <PlacesMap places={mapPlaces} route label={`Stops on day ${mapDay + 1}`} className="h-96" />
+                    <PlacesMap places={mapPlaces} label={`Stops on day ${mapDay + 1}`} className="h-96" />
                   </Suspense>
                 </RouteErrorBoundary>
                 <p className="mt-2 text-sm text-ink-soft">

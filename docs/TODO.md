@@ -210,6 +210,7 @@ Done with the design skills (frontend-design, make-interfaces-feel-better, react
 - [ ] 🟡 Electric Bus project: replace the hotlinked dailynewsegypt.com photo with a freely licensed one.
 - [x] 🟡 Visit climate: 1991–2020 El Nouzha normals in `facts.climateNormals` (Reported, secondary table; swap in the primary NOAA file when possible). Invest figures with no source were dropped and listed in `unsourcedFigures`.
 - [ ] 🟡 Invest: the stock images (`invest-*.jpg`, `white_sand.jpg`, `sodium_chloride.jpg`, `law_invest.jpg`) have no known source. Check whether they're licensed or AI. `invest-power.jpg`, which shows identifiable officials, is no longer used.
+- [ ] 🟠 The 17 landmark photos on `/visit` and `/map` (`citadel.jpg`, `Cavafy-Museum.jpg` and so on) have no recorded author or licence. Find each source, or replace it with a freely licensed photo, then rerun `scripts/build-map-thumbs.mjs`.
 - [ ] 🟢 About: the Great Library image is a painting of unknown origin. It's captioned "Artistic reconstruction" for now; find its source.
 - [ ] 🟢 Projects: "committed vs identified vs unfunded" needs sourced `facts.ts` entries before it can be built.
 - [x] 🟢 Deep links like `/about#explore`: `ScrollToTop` now waits for the lazy page, then scrolls and moves focus.
@@ -237,6 +238,7 @@ Tested in Chrome only; Safari and real phones still need a check.
 - [x] `/landmarks`: seven 3D models built to published sizes, and all of them side by side (`landmarkModels.ts`, `components/landmarks/`).
 - [x] Realistic 3D landmarks: scanned stone, computed sky, soft shadows, light in the haze, morning/midday/sunset and an optional ray-traced view (`components/landmarks/engine/`).
 - [x] Library model rebuilt from the owner's plans, sections and photos: cut front, raised wing, roof grid, sunken sea side, pool, planetarium and footbridge.
+- [x] Tilted 3D map on `/map`: landmark models in their places, photo markers, three guided routes that can go into the planner, districts raised by crowding, and a flat map (`components/map/city/`, `mapRoutes.ts`).
 - [x] Bigger photos on About, Visit, Live here and Projects, with links to the map, planner and 3D models.
 - [ ] Confirm by phone or in person: Library hours on Sunday, Roman Theatre closing time, and whether the Mahmoud Said Museum has fully reopened (sources disagree or don't say).
 - [ ] Asmak Shabaan: the site says Al Max, other sources give different addresses.

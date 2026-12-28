@@ -350,6 +350,12 @@
   box-shadow: 0 0 0 5px rgb(var(--ink)) !important;
 }
 
+/* Headings only take focus from a script, to tell screen readers what opened. */
+:is(h1, h2, h3, h4)[tabindex='-1']:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
 /* "Print" in the trip planner prints the plan alone (the button adds the class). */
 @media print {
   .print-trip header:not(.trip-day header),

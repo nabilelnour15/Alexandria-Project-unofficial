@@ -23,6 +23,10 @@ Real photos used on the site, with their source and licence. Add a row whenever 
 | `public/images/salt-works-lake-mariout.jpg` | Dried section of Lake Mariout, Alexandria, used for salt refining | TheEgyptian (English Wikipedia) | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Salt_refining-Lake_Mariout.JPG) | 2026-10 |
 | `public/images/great-library-corven-engraving.jpg` | O. von Corven's 19th-century artistic rendering of the Library of Alexandria (imagined, based on some archaeological evidence) | O. Von Corven (19th century) | Public domain | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ancientlibraryalex.jpg) | 2026-10 |
 
+## Marker photos on the map
+
+`public/images/places/*.webp` are small crops of the 17 landmark photos the site has used since February 2026 (`image` in `src/data/visitData.ts`), made by `scripts/build-map-thumbs.mjs`. **The author and licence of those 17 photos were never recorded**, so neither the photos nor these crops can be credited yet. See `docs/TODO.md`.
+
 ## Materials on the 3D landmarks
 
 Scanned surfaces from [Poly Haven](https://polyhaven.com), all CC0 1.0 (no attribution required), added 2026-12. `scripts/build-landmark-textures.py` shrinks and recolours them. The granite, dome carving, Library wall, flats and sea in the same folder are drawn by that script.
