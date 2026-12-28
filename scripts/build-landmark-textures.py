@@ -218,7 +218,7 @@ def library():
             if x1 > x0:
                 ramp = np.linspace(-1, 1, y1 - y0)[:, None] * rng.uniform(-0.7, 0.7) + np.linspace(-1, 1, x1 - x0)[None, :] * rng.uniform(-0.9, 0.9)
                 base[y0:y1, x0:x1] = ramp + rng.uniform(-0.8, 0.8)
-                shade[y0:y1, x0:x1] = rng.normal(0, 0.03)
+                shade[y0:y1, x0:x1] = rng.normal(0, 0.014)
                 base[y0:y0 + 2, x0:x1] -= 2.2
                 base[y0:y1, x0:x0 + 2] -= 2.2
             x += width
@@ -232,11 +232,28 @@ def library():
         ('seguihis.ttf', '𓀀𓂀𓃀𓄿𓅓𓆑𓇋𓇳𓈖𓉐𓊪𓋹𓌳𓍯𓎛𓏏ⲀⲂⲄⲆⲈⲌⲎⲐⲖⲘⲜⲠⲢⲤⲦⲪⲬⲰϢϤϨϪϬ'),
     ]
     taken = np.zeros((h // 16, w // 16), bool)
-    for size, count in ((250, 26), (150, 70), (92, 190), (58, 340)):
+    # Lines of small signs, each in one script, following the courses of stone.
+    for _ in range(46):
+        font, letters = sets[rng.integers(len(sets))]
+        size, x = int(rng.uniform(46, 74)), int(rng.integers(8, w - 700))
+        y = int(rng.integers(1, rows - 1) * row_h + 8)
+        face = ImageFont.truetype(str(FONTS / font), size)
+        for _ in range(rng.integers(7, 15)):
+            letter = list(letters)[rng.integers(len(letters))]
+            x0, y0, x1, y1 = d.textbbox((0, 0), letter, font=face)
+            cell = (slice(y // 16, (y + size) // 16 + 1), slice(x // 16, (x + x1 - x0) // 16 + 1))
+            if x + x1 - x0 > w - 8 or taken[cell].any():
+                break
+            taken[cell] = True
+            d.text((x - x0, y + (size - y1 + y0) / 2 - y0), letter, font=face, fill=255)
+            x += x1 - x0 + int(size * 0.4)
+    # The largest are mostly picture signs, Coptic, Arabic and Greek.
+    for size, count in ((230, 16), (150, 46), (92, 130), (58, 190)):
         placed = tries = 0
         while placed < count and tries < count * 30:
             tries += 1
-            font, letters = sets[rng.integers(len(sets))]
+            font, letters = sets[rng.choice(3, p=(0.2, 0.3, 0.5))]
+            letters = letters[:-13] if size > 90 and letters.endswith('&') else letters
             letter = list(letters)[rng.integers(len(letters))]
             face = ImageFont.truetype(str(FONTS / font), int(size * rng.uniform(0.8, 1.2)))
             x0, y0, x1, y1 = d.textbbox((0, 0), letter, font=face)
@@ -252,12 +269,12 @@ def library():
             placed += 1
     cut = ndimage.gaussian_filter(np.asarray(marks, float) / 255, 1.1)
     height = base * 1.1 + split * (1 - 0.8 * cut) * 1.6 - cut * 7
-    grey = 0.60 + shade + 0.022 * np.clip(split, -2.5, 2.5) + 0.018 * tiling_noise(h, w, 0.2, 22) + 0.12 * cut
+    grey = 0.56 + shade + 0.022 * np.clip(split, -2.5, 2.5) + 0.018 * tiling_noise(h, w, 0.2, 22) + 0.12 * cut
     grey -= 0.16 * np.clip(-cavity(ndimage.gaussian_filter(base, 0.7), 4), 0, 1.5)
     grey *= 1 + 0.03 * tiling_noise(h, w, 1.9, 23)
-    colour = np.dstack([grey, grey * 0.995, grey * 0.965])
+    colour = np.dstack([grey * 0.985, grey, grey * 0.995])
     save('library', 'color', colour, quality=74)
-    save('library', 'normal', normals(height, 0.42), quality=60)
+    save('library', 'normal', normals(height, 0.42), quality=54)
     save('library', 'rough', np.dstack([0.86 - 0.16 * cut] * 3), (1024, 384), 60)
 
 

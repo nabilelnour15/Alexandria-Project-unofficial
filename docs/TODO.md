@@ -236,6 +236,7 @@ Tested in Chrome only; Safari and real phones still need a check.
 - [x] Trip planner on `/visit#plan`: day-by-day times, closed days, Ramadan hours, map route, share link, calendar file and print (`lib/tripPlanner.ts`, `sections/visit/planner/`).
 - [x] `/landmarks`: seven 3D models built to published sizes, and all of them side by side (`landmarkModels.ts`, `components/landmarks/`).
 - [x] Realistic 3D landmarks: scanned stone, computed sky, soft shadows, light in the haze, morning/midday/sunset and an optional ray-traced view (`components/landmarks/engine/`).
+- [x] Library model rebuilt from the owner's plans, sections and photos: cut front, raised wing, roof grid, sunken sea side, pool, planetarium and footbridge.
 - [x] Bigger photos on About, Visit, Live here and Projects, with links to the map, planner and 3D models.
 - [ ] Confirm by phone or in person: Library hours on Sunday, Roman Theatre closing time, and whether the Mahmoud Said Museum has fully reopened (sources disagree or don't say).
 - [ ] Asmak Shabaan: the site says Al Max, other sources give different addresses.

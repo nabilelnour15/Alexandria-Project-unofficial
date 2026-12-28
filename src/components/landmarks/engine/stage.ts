@@ -222,6 +222,9 @@ export function openStage(box: HTMLElement, model: BuiltId, home: CameraView, ti
         g.setAttribute('normal', new BufferAttribute(normal, 3));
         g.setAttribute('uv', new BufferAttribute(uv, 2));
         g.setAttribute('color', new BufferAttribute(color, 3));
+        g.computeBoundingSphere();
+        // The graphics chip has its own copy, so the page doesn't keep one.
+        for (const attribute of Object.values(g.attributes)) (attribute as BufferAttribute).onUpload(function (this: BufferAttribute) { this.array = new Float32Array(0); });
         return [id, g] as const;
       }),
     );

@@ -36,7 +36,7 @@ export const surfaces = {
   marble: s('plaster', 5, '#f3efe6', { relief: 0.8, wear: 0.14 }),
   plaster: s('plaster', 7, '#f4eee0', { relief: 0.5, wear: 0.06 }),
   concrete: s('plaster', 6, '#c9c3b6', { relief: 0.7, wear: 0.16 }),
-  aluminium: s('plaster', 9, '#c3c7c8', { relief: 0.12, rough: 0.5, wear: 0.05 }),
+  aluminium: plain('#c3c6c4', 0.42, { wear: 0.06 }),
   brick: s('brick', 2.6, '#ffffff', { relief: 0.8 }),
   tiles: s('tiles', 2.6),
   facade: s('facade', 12.8, '#ffffff', { wear: 0.05 }),

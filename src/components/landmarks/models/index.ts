@@ -3,7 +3,7 @@ import type { ModelId } from '@/data/placesData';
 import { Kit } from '../engine/kit';
 import type { SurfaceId } from '../engine/materials';
 import { person } from '../engine/scenery';
-import { library } from './library';
+import { library, libraryHole } from './library';
 import { lineUp } from './lineUp';
 import { mursi } from './mursi';
 import { pharos } from './pharos';
@@ -28,7 +28,8 @@ const all: Blueprint = {
     const land = new Shape();
     land.absarc(0, 0, 9000, 0, Math.PI * 2, false);
     const hole = new Path();
-    hole.absarc(lx, -lz, 83, 0, Math.PI * 2, true);
+    libraryHole().forEach(([x, z], i) => (i ? hole.lineTo(lx + x, -lz - z) : hole.moveTo(lx + x, -lz - z)));
+    hole.closePath();
     land.holes.push(hole);
     k.slab('paving', land, 1, { rx: -Math.PI / 2 }, { tint: 0.95 }, 72);
     for (const [x, z] of [[79, 60], [81, 61], [40, 62], [-90, 62], [-88, 62]]) person(k, x, 0, z);

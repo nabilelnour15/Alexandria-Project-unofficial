@@ -177,7 +177,7 @@ export const landmarkModels: readonly LandmarkModel[] = [
     summary:
       'The modern library, opened in 2002 near where the ancient one stood. Its round roof tips towards the sea like a rising sun.',
     status: 'Simplified model',
-    guessed: 'The roof windows, the footbridge and the gardens are simplified. The carved signs are a selection placed by this site, not a copy of the wall. The planetarium is left out.',
+    guessed: 'The front, the raised wing, the roof grid, the pool and the planetarium are measured from published plans and photographs, so they are close but not exact. The conference centre, the square and the gardens are simplified. The carved signs are a selection placed by this site, not a copy of the wall.',
     height: '32 m',
     sizes: [
       { label: 'Width of the circle', value: '160 m' },
@@ -186,11 +186,13 @@ export const landmarkModels: readonly LandmarkModel[] = [
     ],
     sources: [{ label: 'Snøhetta, the architects: Bibliotheca Alexandrina', url: 'https://www.snohetta.com/projects/bibliotheca-alexandrina' }],
     photo: { src: '/images/Alexandria_Bibliotheca.jpg', alt: 'The curved granite wall of the Bibliotheca Alexandrina, carved with letters from many scripts' },
-    view: { look: [0, 6, 0], distance: 300, around: 118, above: 22 },
+    view: { look: [24, 2, 12], distance: 280, around: 68, above: 30 },
     parts: [
-      { name: 'Granite wall', text: 'Grey granite from Aswan, carved with letters from the world’s scripts.', view: { look: [0, 15, -76], distance: 105, around: 165, above: 8 } },
-      { name: 'Tilted roof', text: 'Rows of windows let daylight into the reading room below.', view: { look: [0, 10, 0], distance: 160, around: 0, above: 42 } },
-      { name: 'Below ground', text: 'On the side facing the sea, the roof dips below street level.', view: { look: [0, -3, 70], distance: 75, around: 40, above: 24 } },
+      { name: 'Granite wall', text: 'Grey granite from Aswan, carved with letters from the world’s scripts. One end stands on columns.', view: { look: [62, 10, -34], distance: 82, around: 102, above: 6 } },
+      { name: 'Glass front', text: 'A straight front cuts across the circle, with a footbridge along it.', view: { look: [47, 7, -8], distance: 96, around: 11, above: 7 } },
+      { name: 'Tilted roof', text: 'Each raised window faces north, so daylight reaches the reading room without direct sun.', view: { look: [-8, 8, 5], distance: 150, around: 60, above: 44 } },
+      { name: 'Below ground', text: 'On the side facing the sea, the roof dips below street level.', view: { look: [8, -4, 58], distance: 80, around: 78, above: 20 } },
+      { name: 'Planetarium', text: 'A ribbed ball sits in a pit in the square.', view: { look: [57, 1, 102], distance: 62, around: 48, above: 20 } },
     ],
   },
   {

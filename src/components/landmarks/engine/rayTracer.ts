@@ -309,13 +309,22 @@ const pixels = (image: CanvasImageSource, size: number): Uint8ClampedArray => {
   return c.getImageData(0, 0, size, size).data;
 };
 
+/** Drops the page's own copy once the graphics chip has it. A model is far too big to keep twice. */
+const sendOnce = <T extends Texture>(t: T): T => {
+  t.onUpdate = () => {
+    (t.image as { data: unknown }).data = null;
+    t.onUpdate = null;
+  };
+  return t;
+};
+
 const dataTexture = (data: Float32Array): DataTexture => {
   const side = Math.ceil(Math.sqrt(data.length / 4));
   const all = new Float32Array(side * side * 4);
   all.set(data);
   const t = new DataTexture(all, side, side, RGBAFormat, FloatType);
   t.needsUpdate = true;
-  return t;
+  return sendOnce(t);
 };
 
 export class RayTracer {
@@ -353,6 +362,8 @@ export class RayTracer {
     const whole = new BufferGeometry();
     whole.setAttribute('position', new BufferAttribute(position, 3));
     this.bvhUniform.updateFrom(MeshBVH.deserialize({ version: 1, roots, index, indirectBuffer: null } as SerializedBVH, whole, { setIndex: true }));
+    const { index: order, position: points, bvhBounds, bvhContents } = this.bvhUniform as unknown as Record<string, Texture>;
+    [order, points, bvhBounds, bvhContents].forEach(sendOnce);
 
     // One layer per set of images; the Library's wall is too detailed for that and stays on its own.
     const sets = [...new Set(ids.map((id) => looks.get(id)!.surface.maps).filter((m) => m && m !== 'library'))];
@@ -371,7 +382,7 @@ export class RayTracer {
       const t = new DataArrayTexture(data, textureSize, textureSize, layers);
       Object.assign(t, { colorSpace: space, wrapS: RepeatWrapping, wrapT: RepeatWrapping, magFilter: LinearFilter, minFilter: LinearMipmapLinearFilter, generateMipmaps: true, needsUpdate: true });
       this.owned.push(t);
-      return t;
+      return sendOnce(t);
     };
     const tints: Vector4[] = [];
     const details: Vector4[] = [];
